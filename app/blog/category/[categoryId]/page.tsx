@@ -1,7 +1,7 @@
 import { Metadata } from "next"
 
 import { siteConfig } from "@/config/site"
-import { getCategoryPosts } from "@/lib/requests"
+import { getCategories, getCategoryPosts } from "@/lib/requests"
 import { Grid } from "@/components/common/Grid"
 
 interface CategoryPageProps {
@@ -10,8 +10,17 @@ interface CategoryPageProps {
   }
 }
 
-export const dynamic = "force-dynamic"
-export const fetchCache = "force-no-store"
+// Rebuilt in the background at most every 5 minutes instead of on every visit.
+export const revalidate = 300
+
+export async function generateStaticParams() {
+  try {
+    const categories = await getCategories()
+    return (categories ?? []).map((c) => ({ categoryId: c.id }))
+  } catch {
+    return []
+  }
+}
 
 export default function CategoryPage({ params }: CategoryPageProps) {
   return (

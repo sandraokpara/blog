@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache"
 import {
   publishCommentById,
   updateExistingComment,
@@ -28,6 +29,7 @@ export async function PATCH(req: Request) {
       id: updatedComment.id,
     })
 
+    revalidateTag("hygraph")
     return new Response(JSON.stringify(updatedComment), { status: 200 })
   } catch (error) {
     if (error instanceof z.ZodError) {

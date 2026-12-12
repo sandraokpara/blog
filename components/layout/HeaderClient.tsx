@@ -34,8 +34,21 @@ const HeaderClient = ({ categories }: HeaderClientProps) => {
   }
 
   useEffect(() => {
-    window.addEventListener("scroll", transitionNavBar)
-    return () => window.removeEventListener("scroll", transitionNavBar)
+    // Passive listener + set state only once per frame, so scrolling stays smooth.
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        transitionNavBar()
+      })
+    }
+    transitionNavBar()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
   }, [])
 
   return (

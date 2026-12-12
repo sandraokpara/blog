@@ -8,8 +8,8 @@ import RotatingTextSection from "@/components/sections/RotatingTextSection"
 
 const { videos, poster, title, excerpt, headline, images } = siteConfig
 
-export const dynamic = "force-dynamic"
-export const fetchCache = "force-no-store"
+// Rebuilt in the background at most every 5 minutes instead of on every visit.
+export const revalidate = 300
 
 export default function HomePage() {
   return (

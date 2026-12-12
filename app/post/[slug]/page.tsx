@@ -15,8 +15,18 @@ interface PostPageProps {
   }
 }
 
-export const dynamic = "force-dynamic"
-export const fetchCache = "force-no-store"
+// Rebuilt in the background at most every 5 minutes instead of on every visit.
+export const revalidate = 300
+
+// Pre-build every post at deploy time; new posts are built on first visit and then cached.
+export async function generateStaticParams() {
+  try {
+    const posts = (await getPosts()) as { slug: string }[] | undefined
+    return (posts ?? []).map((p) => ({ slug: p.slug }))
+  } catch {
+    return []
+  }
+}
 
 export default async function PostPage({ params }: PostPageProps) {
   const post = await getPosts(params.slug)

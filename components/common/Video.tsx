@@ -23,6 +23,8 @@ const Video: FC<VideoProps> = ({
         loop
         muted
         autoPlay
+        playsInline
+        preload="metadata"
         className={`${className} hidden object-contain object-center md:flex`}
         poster={poster?.sm}
       >

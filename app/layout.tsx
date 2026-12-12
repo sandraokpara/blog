@@ -65,12 +65,8 @@ export const generateMetadata = async ({}): Promise<Metadata> => {
       images,
     },
     robots: {
+      index: true,
       follow: true,
-      nocache: true,
-      googleBot: {
-        index: true,
-        follow: false,
-      },
     },
   }
 }

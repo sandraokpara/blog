@@ -43,6 +43,9 @@ export async function request(query: string, variables?: Record<string, any>) {
   }
 
   const requestBody = { query, variables: variables || {} }
+  // Writes and per-user lookups always go straight to Hygraph; everything else is cached.
+  const isMutation =
+    query.trimStart().startsWith("mutation") || query.includes("BlogUserQuery")
 
   try {
     const response = await fetch(hygraphEndpoint, {
@@ -52,6 +55,9 @@ export async function request(query: string, variables?: Record<string, any>) {
         Authorization: `Bearer ${hygraphToken}`,
       },
       body: JSON.stringify(requestBody),
+      ...(isMutation
+        ? { cache: "no-store" as const }
+        : { next: { revalidate: 300, tags: ["hygraph"] } }),
     })
 
     return response.json()

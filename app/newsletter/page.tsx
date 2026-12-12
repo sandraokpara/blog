@@ -4,8 +4,8 @@ import Newsletter from "@/components/common/Newsletter"
 
 interface NewsletterPageProps {}
 
-export const dynamic = "force-dynamic"
-export const fetchCache = "force-no-store"
+// Rebuilt in the background at most every 5 minutes instead of on every visit.
+export const revalidate = 300
 
 const NewsletterPage: FC<NewsletterPageProps> = ({}) => {
   return (
