@@ -37,6 +37,7 @@ const Video: FC<VideoProps> = ({
         alt={title ?? ""}
         height={1000}
         width={1000}
+        sizes="100vw"
         className="h-full w-full object-contain object-center md:hidden"
       />
     </>

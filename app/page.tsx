@@ -23,12 +23,13 @@ export default function HomePage() {
                 alt={title}
                 width={1080}
                 height={1080}
+                sizes="200px"
                 className="h-[200px] w-[200px]"
               />
             </div>
             <div className="space-y-4 text-center lg:text-start">
               <h2 className="text-2xl font-medium">{title}</h2>
-              <h4 className="text-base font-normal uppercase">{headline}</h4>
+              <p className="text-base font-normal uppercase">{headline}</p>
               <p className="text-sm">{excerpt}</p>
             </div>
           </div>

@@ -52,6 +52,7 @@ const FeaturedCarouselSection = ({ posts }: FeaturedCarouselSectionProps) => {
                   src={post.coverImage.url}
                   alt={post.title}
                   width={1000}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   height={1000}
                   className="h-full w-full object-cover object-center lg:object-contain"
                 />

@@ -55,7 +55,7 @@ const Footer: FC<FooterProps> = () => {
         className={`flex h-10 items-center justify-between text-center text-xs font-normal`}
       >
         <p>&#169; {+year + ` ${title} • All rights reserved`}</p>
-        <p className="i-no-go-hide-you-ke">
+        <div className="i-no-go-hide-you-ke">
           {stanqUser ? (
             <div
               className={buttonVariants(isMagnetic)({
@@ -99,7 +99,7 @@ const Footer: FC<FooterProps> = () => {
             </Link>
           )}
           <ThemeToggle />
-        </p>
+        </div>
       </div>
     </footer>
   )

@@ -51,6 +51,7 @@ const Work: React.FC<WorkProps> = ({ post }) => {
             alt={post.title}
             height={1000}
             width={1000}
+            sizes="400px"
           />
         </motion.div>
         <p>{title2}</p>

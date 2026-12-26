@@ -7,7 +7,7 @@ export const siteConfig = {
   headline: "Writer & Multifaceted Creator",
   excerpt:
     "Writing on Earth. This blog is a canvas for my diverse range of interests.",
-  url: "https://sandraokpara.com",
+  url: "https://sandraokpara.vercel.app",
   creator: "Joshua Edo",
   siteName: "Who is Sandra Okpara?",
   email: "sandraokpara8@gmail.com",

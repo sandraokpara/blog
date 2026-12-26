@@ -100,6 +100,7 @@ const GridSection = ({
                       alt={post?.title}
                       height={1000}
                       width={1000}
+                      sizes="(min-width: 768px) 50vw, 100vw"
                       className="h-full w-full object-cover object-center"
                     />
                   </div>

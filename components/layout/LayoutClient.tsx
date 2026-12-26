@@ -19,13 +19,13 @@ const LayoutClient: FC<LayoutClientProps> = ({ children }) => {
 
   return (
     <div className="">
-      <div
+      <main
         className={
           isPostPage ? "" : `mt-24 px-6 md:mt-12 md:px-12 lg:mt-6 lg:px-32`
         }
       >
         {children}
-      </div>
+      </main>
       {isPostPage && !isUserSubscribed && <SubscriptionPopover />}
       <Toaster />
     </div>

@@ -52,6 +52,7 @@ export default async function PostPage({ params }: PostPageProps) {
                   alt={post?.title}
                   height={1000}
                   width={1000}
+                  sizes="(min-width: 768px) 768px, 100vw"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -72,6 +73,7 @@ export default async function PostPage({ params }: PostPageProps) {
                           alt="image"
                           height={1000}
                           width={1000}
+                          sizes="(min-width: 768px) 768px, 100vw"
                           className="object-start h-full w-fit object-contain"
                         />
                       )}
